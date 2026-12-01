@@ -21,6 +21,20 @@ below.
 pixi run install
 ```
 
+The prek hooks format Julia code with Runic. Julia code is linted with
+[LintApp.jl](https://github.com/julia-vscode/LintApp.jl), the static analyzer behind the VS Code
+Julia extension, so you see the same diagnostics while you edit. It is configured by
+`JuliaLint.toml` in the repository root, and its version is pinned in the `utils/linting`
+environment, which is updated together with the other Julia dependencies. To lint the whole
+repository from the command line, run:
+
+```sh
+pixi run lint
+```
+
+On CI, the `Julia Lint` workflow fails when LintApp.jl reports an error and uploads all findings
+to the GitHub Security tab.
+
 ## Test and example data
 
 Wflow test model configurations (`.toml` files under `Wflow/test`) are tracked directly in Git.
@@ -34,7 +48,9 @@ pixi run download-test-data
 ```
 
 Maintainers can update the data using the `write-testdata` DVC remote. Configure MinIO
-credentials locally or through the standard AWS environment variables; never commit credentials.
+credentials in the root `.env` file. Copy `.env.default` to `.env` and fill in
+`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. Pixi loads these variables when it activates, so
+run DVC and publishing commands through `pixi run`. The `.env` file is ignored by Git; never commit credentials.
 After changing files under `Wflow/test/data/input`, update and publish the DVC state with:
 
 ```sh
