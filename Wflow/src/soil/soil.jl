@@ -965,6 +965,7 @@ function transpiration!(soil_model::SbmSoilModel, dt::Float64)
         restpottrans = potential_transpiration[i] - actevapustore
         actual_evaporation_saturated_zone =
             min(restpottrans * wetroots * alpha, v.drainable_water_depth[i] / dt)
+            println("actual_evaporation_saturated_zone: ", actual_evaporation_saturated_zone)
 
         v.actual_evaporation_unsaturated_store[i] = actevapustore
         v.actual_evaporation_saturated_zone[i] = actual_evaporation_saturated_zone
