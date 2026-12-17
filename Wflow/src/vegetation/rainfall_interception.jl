@@ -109,6 +109,13 @@ function rainfall_interception_modrut(
 
     # Evaporation, make sure the store does not get negative
     max_evaporation = canopy_storage / dt
+
+    # JP
+    Canopy_Fraction = canopy_storage / maximum_canopy_storage
+    if Canopy_Fraction < 1.0
+        potential_evaporation = potential_evaporation * pow(Canopy_Fraction, 0.666)
+    end
+
     if potential_evaporation > max_evaporation
         canopy_evaporation = max_evaporation
         canopy_storage = 0.0

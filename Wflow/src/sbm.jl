@@ -29,13 +29,13 @@ function LandHydrologySBM(dataset::NCDataset, config::Config, domain::DomainLand
         @reset atmospheric_forcing.net_radiation = fill(MISSING_VALUE, n)
     end
     vegetation_parameters = VegetationParameters(dataset, config, indices)
-    if dt >= Hour(23)
+    if dt >= Hour(25) # JP
         interception =
             GashInterceptionModel(dataset, config, indices, vegetation_parameters)
-        @info "Using the Gash interception model since dt >= 23 hours."
+        @info "Using the Gash interception model since dt >= 25 hours."
     else
         interception = RutterInterceptionModel(vegetation_parameters, n)
-        @info "Using the modified Rutter interception model since dt < 23 hours."
+        @info "Using the modified Rutter interception model since dt < 25 hours."
     end
 
     do_snow = config.model.snow__flag
